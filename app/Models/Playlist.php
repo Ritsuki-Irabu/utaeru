@@ -34,6 +34,11 @@ class Playlist extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * 曲との紐付けを位置順に取得する。共有表示やコピーもこの順序を使う。
+     *
+     * @return HasMany
+     */
     public function playlistSongs(): HasMany
     {
         return $this->hasMany(PlaylistSong::class)->orderBy('position');

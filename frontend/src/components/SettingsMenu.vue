@@ -34,6 +34,11 @@ const toggleMenu = () => {
     errorMessage.value = ''
 }
 
+/**
+ * APIから受け取ったCSVをブラウザのダウンロードにつなぐ。
+ *
+ * @returns {Promise<void>}
+ */
 const handleExport = async () => {
     isExporting.value = true
     message.value = ''

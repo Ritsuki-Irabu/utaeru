@@ -129,6 +129,11 @@ const cancelEdit = () => {
     newTagName.value = ''
 }
 
+/**
+ * タグを登録して選択状態にする。お気に入りへの紐付けは編集の保存時に反映する。
+ *
+ * @returns {Promise<void>}
+ */
 const handleCreateTag = async () => {
     const name = newTagName.value.trim()
 
