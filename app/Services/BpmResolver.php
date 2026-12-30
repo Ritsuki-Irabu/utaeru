@@ -13,14 +13,17 @@ class BpmResolver
         private readonly YoutubeVideoProvider $youtube,
     ) {}
 
+    /**
+     * 複数の取得先を順に試し、最初に見つかったBPMを返す。取得できなければnullを返す。
+     *
+     * @return int|null
+     */
     public function resolve(string $title, string $artist, ?int $durationMs = null, ?string $album = null): ?int
     {
         if (blank($title) || blank($artist)) {
             return null;
         }
 
-        // Deezerは公開メタデータで最初に試し、0/nullの場合だけSpotifyを補助的に使う。
-        // 片方の障害や未設定で、もう片方の取得機会を失わない。
         try {
             $bpm = $this->deezer->findBpm($title, $artist, $durationMs, $album);
 

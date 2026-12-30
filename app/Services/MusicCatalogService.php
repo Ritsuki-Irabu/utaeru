@@ -15,6 +15,8 @@ class MusicCatalogService
     ) {}
 
     /**
+     * DBの登録曲と外部候補を重複を除いて返す。候補の保存はimportが担当する。
+     *
      * @return list<array<string, mixed>>
      */
     public function search(string $query, string $field = 'all'): array
@@ -105,6 +107,11 @@ class MusicCatalogService
         return array_values(array_filter(array_unique($terms), fn (string $term): bool => $term !== ''));
     }
 
+    /**
+     * 外部候補を曲マスタに登録する。登録済みの場合は不足している項目を補う。
+     *
+     * @return Song
+     */
     public function import(string $provider, string $providerKey): Song
     {
         $canonical = $this->provider->resolve($providerKey);

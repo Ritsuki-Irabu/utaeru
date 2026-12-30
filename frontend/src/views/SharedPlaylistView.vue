@@ -11,6 +11,11 @@ const message = ref('')
 const isLoading = ref(true)
 const isCopying = ref(false)
 
+/**
+ * 画面を開いたとき、URLのトークンで共有元のプレイリストを取得する。
+ *
+ * @returns {Promise<void>}
+ */
 const loadPlaylist = async () => {
     try {
         const response = await fetchSharedPlaylist(route.params.token)
@@ -24,6 +29,11 @@ const loadPlaylist = async () => {
 
 onMounted(loadPlaylist)
 
+/**
+ * コピーボタンからコピーAPIを呼び、返されたIDでコピー先の詳細へ移動する。
+ *
+ * @returns {Promise<void>}
+ */
 const handleCopy = async () => {
     isCopying.value = true
     errorMessage.value = ''

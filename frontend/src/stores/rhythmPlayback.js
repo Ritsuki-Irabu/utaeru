@@ -8,7 +8,9 @@ const normalizeBpm = (value) => {
     return Number.isFinite(bpm) && bpm > 0 ? bpm : null
 }
 
-// リズム再生のタイマーを一元管理する。MV連動時だけ画面遷移後も内部状態を保持する。
+/**
+ * 手動再生とMV連動が共通で使うリズムのタイマー・再生状態を管理する。
+ */
 export const useRhythmPlaybackStore = defineStore('rhythmPlayback', {
     state: () => ({
         isPlaying: false,

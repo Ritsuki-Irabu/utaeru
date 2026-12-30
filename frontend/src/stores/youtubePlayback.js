@@ -12,8 +12,9 @@ const normalizeBpm = (value) => {
     return Number.isFinite(bpm) && bpm >= 40 && bpm <= 300 ? Math.round(bpm) : null
 }
 
-// YouTube iframeを画面遷移の外側で1つだけ保持するストア。
-// ルートコンポーネントの再生成やカテゴリ並び替えで、再生位置を失わないようにする。
+/**
+ * App.vue側の共通プレーヤーが参照するMV再生状態を、画面遷移をまたいで保持する。
+ */
 export const useYoutubePlaybackStore = defineStore('youtubePlayback', {
     state: () => ({
         song: null,

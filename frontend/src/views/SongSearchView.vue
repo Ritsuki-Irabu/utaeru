@@ -189,6 +189,11 @@ const visibleResults = computed(() => {
 
 const searchResultCount = computed(() => visibleResults.value.length)
 
+/**
+ * 曲検索APIを呼び、最後に開始した検索の結果だけを画面に反映する。
+ *
+ * @returns {Promise<void>}
+ */
 const runSearch = async () => {
     if (searchTimer) {
         clearTimeout(searchTimer)
@@ -273,6 +278,11 @@ const clearSearch = () => {
     errorMessage.value = ''
 }
 
+/**
+ * 登録済みの曲IDを返す。未登録の外部候補は取り込んで曲IDを得る。
+ *
+ * @returns {Promise<number>}
+ */
 const resolveSongId = async (result) => {
     if (result.id) {
         resolvedSongIds.value = { ...resolvedSongIds.value, [resultKey(result)]: result.id }

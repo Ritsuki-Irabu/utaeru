@@ -19,6 +19,11 @@ class ShareTokenService
         ];
     }
 
+    /**
+     * 共有URLのトークンから、共有中で無効化されていないプレイリストを探す。
+     *
+     * @return Playlist|null
+     */
     public function findActivePlaylist(string $plainToken): ?Playlist
     {
         return Playlist::query()

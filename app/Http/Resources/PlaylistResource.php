@@ -8,6 +8,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class PlaylistResource extends JsonResource
 {
     /**
+     * 一覧・詳細・共有で使う返却形式。所有者と曲一覧は読み込み済みの場合に含める。
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

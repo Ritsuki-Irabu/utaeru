@@ -75,7 +75,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/playlists/{playlist}/songs/{playlistSong}', [PlaylistSongController::class, 'update']);
     Route::delete('/playlists/{playlist}/songs/{playlistSong}', [PlaylistSongController::class, 'destroy']);
 
-    // 共有リンクの発行・無効化。共有閲覧もログイン済みユーザーに限定する。
+    /**
+     * 共有リンクの発行・無効化と、ログイン済みユーザーによる共有閲覧・コピー。
+     */
     Route::post('/playlists/{playlist}/share', [PlaylistShareController::class, 'store']);
     Route::delete('/playlists/{playlist}/share', [PlaylistShareController::class, 'destroy']);
     Route::get('/shared/playlists/{token}', [PlaylistShareController::class, 'show']);

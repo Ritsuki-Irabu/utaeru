@@ -9,8 +9,10 @@ import SharedPlaylistView from '../views/SharedPlaylistView.vue'
 import SongDetailView from '../views/SongDetailView.vue'
 import { useAuthStore } from '../stores/auth'
 
+/**
+ * 画面URLとVueコンポーネントの対応。Laravel側のAPIルートは routes/api.php を参照。
+ */
 const routes = [
-    // Vue Routerでは、URLごとに表示するViewコンポーネントをここで対応させる
     {
         // / にアクセスしたら、ログイン中ユーザーのお気に入り画面を表示する
         path: '/',

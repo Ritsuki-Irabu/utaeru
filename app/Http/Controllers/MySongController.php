@@ -41,6 +41,11 @@ class MySongController extends Controller
         return response()->json(new MySongResource($mySong), 201);
     }
 
+    /**
+     * 送信された項目だけを更新し、タグIDが指定された場合は紐付けを入れ替える。
+     *
+     * @return JsonResponse
+     */
     public function update(StoreMySongRequest $request, MySong $mySong): JsonResponse
     {
         // Policyで「このmy_songが本人のものか」を確認してから編集する

@@ -15,9 +15,13 @@ class TagController extends Controller
         return TagResource::collection(Tag::orderBy('name')->get());
     }
 
+    /**
+     * 同名タグを再利用する。新規作成時は201、再利用時は200を返す。
+     *
+     * @return JsonResponse
+     */
     public function store(StoreTagRequest $request): JsonResponse
     {
-        // 同名タグは共有し、連打や別画面からの追加でも重複を作らない。
         $tag = Tag::firstOrCreate(['name' => trim($request->string('name')->toString())]);
 
         return response()->json(new TagResource($tag), $tag->wasRecentlyCreated ? 201 : 200);

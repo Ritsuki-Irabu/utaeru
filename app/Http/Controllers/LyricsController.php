@@ -12,9 +12,13 @@ class LyricsController extends Controller
     {
     }
 
+    /**
+     * 登録済み歌詞を優先し、外部取得できた歌詞は検索などでも使えるよう曲マスタへ保存する。
+     *
+     * @return JsonResponse
+     */
     public function show(Song $song): JsonResponse
     {
-        // 管理者が登録した権利確認済み歌詞を最優先し、外部APIは補助として扱う。
         if (is_string($song->lyrics) && trim($song->lyrics) !== '') {
             return response()->json([
                 'data' => [
@@ -44,8 +48,6 @@ class LyricsController extends Controller
         $lyricsText = trim((string) ($lyrics['lyrics'] ?? ''));
 
         if ($lyricsText !== '') {
-            // 詳細画面で取得した歌詞を曲マスタへ反映し、検索・お気に入り一覧でも
-            // 同じ歌いだしを再利用できるようにする。
             $song->forceFill(['lyrics' => $lyricsText])->save();
         }
 
