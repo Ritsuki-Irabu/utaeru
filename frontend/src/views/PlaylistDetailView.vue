@@ -128,6 +128,11 @@ const handleAddSong = async () => {
     }
 }
 
+/**
+ * 曲順・メモを保存し、他の曲も含めた確定後の並び順を再取得する。
+ *
+ * @returns {Promise<void>}
+ */
 const handleUpdateSong = async (playlistSong) => {
     processingSongId.value = playlistSong.id
     errorMessage.value = ''

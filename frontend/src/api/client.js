@@ -11,7 +11,9 @@ const apiBaseUrl = typeof window !== 'undefined'
     ? `${window.location.protocol}//${window.location.hostname}/api`
     : configuredApiUrl
 
-// Laravel APIへ通信するための共通Axiosインスタンス
+/**
+ * 各画面のAPI呼び出しをLaravelへ送る共通のAxiosインスタンス。
+ */
 const apiClient = axios.create({
     // .env未作成の初回起動でも、同一ホストのLaravel APIへ接続できる既定値を持たせる。
     baseURL: apiBaseUrl,

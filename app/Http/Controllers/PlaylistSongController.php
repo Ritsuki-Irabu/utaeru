@@ -10,6 +10,9 @@ use App\Models\PlaylistSong;
 use App\Services\PlaylistService;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * プレイリスト内の曲操作を認可し、曲順を伴う保存をPlaylistServiceに委ねる。
+ */
 class PlaylistSongController extends Controller
 {
     public function __construct(private readonly PlaylistService $playlistService) {}

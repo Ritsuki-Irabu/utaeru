@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\DB;
 
 class PlaylistService
 {
+    /**
+     * 指定位置に曲を追加し、途中への挿入なら後続の曲順もずらす。
+     *
+     * @return PlaylistSong
+     */
     public function addSong(Playlist $playlist, array $attributes, User $user): PlaylistSong
     {
         return DB::transaction(function () use ($playlist, $attributes, $user): PlaylistSong {
@@ -33,6 +38,11 @@ class PlaylistService
         });
     }
 
+    /**
+     * 曲順とメモを更新し、位置が変わる場合は移動区間にある他の曲もずらす。
+     *
+     * @return PlaylistSong
+     */
     public function updateSong(PlaylistSong $playlistSong, array $attributes): PlaylistSong
     {
         return DB::transaction(function () use ($playlistSong, $attributes): PlaylistSong {
@@ -67,6 +77,11 @@ class PlaylistService
         });
     }
 
+    /**
+     * 曲の紐付けを削除し、後続の曲順を詰める。
+     *
+     * @return void
+     */
     public function deleteSong(PlaylistSong $playlistSong): void
     {
         DB::transaction(function () use ($playlistSong): void {
@@ -82,6 +97,11 @@ class PlaylistService
         });
     }
 
+    /**
+     * コピー先の非公開プレイリストと曲の紐付けを、同じトランザクションで作成する。
+     *
+     * @return Playlist
+     */
     public function copyForUser(Playlist $source, User $user): Playlist
     {
         return DB::transaction(function () use ($source, $user): Playlist {

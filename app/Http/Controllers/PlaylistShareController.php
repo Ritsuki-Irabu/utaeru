@@ -15,6 +15,11 @@ class PlaylistShareController extends Controller
         private readonly PlaylistService $playlistService,
     ) {}
 
+    /**
+     * 元のプレイリストの共有情報を更新し、共有URLとプレイリストを返す。
+     *
+     * @return JsonResponse
+     */
     public function store(Playlist $playlist): JsonResponse
     {
         $this->authorize('share', $playlist);
@@ -46,6 +51,11 @@ class PlaylistShareController extends Controller
         return response()->json(['message' => '共有リンクを無効化しました。']);
     }
 
+    /**
+     * 共有画面の初期表示用に、有効なリンクに対応するプレイリストと曲一覧を返す。
+     *
+     * @return JsonResponse
+     */
     public function show(string $token): JsonResponse
     {
         $playlist = $this->shareTokenService->findActivePlaylist($token);
@@ -54,6 +64,11 @@ class PlaylistShareController extends Controller
         return response()->json(new PlaylistResource($playlist->load(['user', 'playlistSongs.song'])));
     }
 
+    /**
+     * コピーボタンの操作を受け、ログイン中のユーザー用に作成したプレイリストを返す。
+     *
+     * @return JsonResponse
+     */
     public function copy(string $token): JsonResponse
     {
         $source = $this->shareTokenService->findActivePlaylist($token);
